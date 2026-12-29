@@ -2784,47 +2784,7 @@ public class TextEditorActivity extends BaseActivity implements UnifiedEditorFra
     }
 
     private void updateWebPreviewButtonVisibility() {
-        if (btnWebPreview == null) return;
-        final int token = ++previewCheckToken;
-        final EditorTab tab = getCurrentTab();
-        if (tab == null) {
-            btnWebPreview.setVisibility(View.GONE);
-            return;
-        }
-        final String effectiveName = resolveTabEffectiveName(tab);
-        if (!GlobalEditorPreviewHelper.isHtmlTabNameCandidate(
-                effectiveName, tab.axml, tab.abx, tab.loadFailed)) {
-            btnWebPreview.setVisibility(View.GONE);
-            return;
-        }
-        final boolean hasUriFallback = tab.fileUri != null;
-        final boolean loaded = tab.loaded;
-        final CharSequence sample = loaded ? resolveTabSample(tab) : null;
-        if (loaded && GlobalEditorPreviewHelper.containsBinaryNullByte(sample)) {
-            btnWebPreview.setVisibility(View.GONE);
-            return;
-        }
-        final File targetFile = tab.file;
-        if (targetFile == null) {
-            btnWebPreview.setVisibility(loaded && hasUriFallback ? View.VISIBLE : View.GONE);
-            return;
-        }
-        AppExecutors.io().execute(() -> {
-            boolean eligible = GlobalEditorPreviewHelper.isTabPreviewEligibleSync(
-                    effectiveName,
-                    targetFile,
-                    hasUriFallback,
-                    loaded,
-                    sample,
-                    tab.axml,
-                    tab.abx,
-                    tab.loadFailed);
-            runOnUiThread(() -> {
-                if (isFinishing() || isDestroyed() || btnWebPreview == null) return;
-                if (previewCheckToken != token || getCurrentTab() != tab) return;
-                btnWebPreview.setVisibility(eligible ? View.VISIBLE : View.GONE);
-            });
-        });
+        if (btnWebPreview != null) btnWebPreview.setVisibility(View.GONE);
     }
 
     private void previewCurrentHtmlTab() {
