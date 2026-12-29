@@ -49,6 +49,7 @@ public final class ToolLauncher {
 
     public static boolean open(Activity activity, String toolId) {
         String id = ToolRegistry.canonicalId(toolId);
+        if (isNetworkOrOnlineTool(id)) return false;
         if ("tools".equals(id)) {
             activity.startActivity(new Intent(activity, ToolsHubActivity.class));
             return true;
@@ -83,6 +84,7 @@ public final class ToolLauncher {
     /** Explicit, allowlisted destinations; also used by the exported shortcut entry point. */
     public static Intent intentFor(Context context, String toolId) {
         String id = ToolRegistry.canonicalId(toolId);
+        if (isNetworkOrOnlineTool(id)) return null;
         Class<?> destination = switch (id) {
             case "screen_ocr" -> ScreenOcrActivity.class;
             case "extract" -> APKExtractorActivity.class;
@@ -136,4 +138,14 @@ public final class ToolLauncher {
         }
         return intent;
     }
+    /** These destinations require network/server access and are not part of the offline edition. */
+    private static boolean isNetworkOrOnlineTool(String id) {
+        return switch (id) {
+            case "ftp_server", "http_server", "lan_transfer", "network_client", "wifi",
+                    "mcp_server", "web_preview_studio", "web_live_reload",
+                    "web_responsive_inspector", "web_js_console", "web_project_preview" -> true;
+            default -> false;
+        };
+    }
+
 }
