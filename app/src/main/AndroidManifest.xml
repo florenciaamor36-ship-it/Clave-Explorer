@@ -4,12 +4,7 @@
     android:installLocation="preferExternal"
     package="io.github.abdurazaaqmohammed.MPManager">
     <uses-sdk tools:overrideLibrary="com.rosan.dhizuku.api, io.github.rosemoe.sora.langs.java, androidx.window, androidx.window.core, rikka.shizuku.provider, rikka.shizuku.api, rikka.shizuku.shared, rikka.shizuku.aidl" />
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
 
-    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
@@ -356,19 +351,6 @@
         </activity>
         <activity
             android:theme="@style/Theme.Material3.DayNight.NoActionBar"
-            android:name="io.github.abdurazaaqmohammed.ui.network.sftp.SftpServerActivity"
-            android:exported="false" />
-        <activity
-            android:theme="@style/Theme.Material3.DayNight.NoActionBar"
-            android:name="io.github.abdurazaaqmohammed.ui.network.http.HttpFileServerActivity"
-            android:exported="false" />
-        <activity
-            android:theme="@style/Theme.Material3.DayNight.NoActionBar"
-            android:name="io.github.abdurazaaqmohammed.ui.network.lan.LanTransferActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density"
-            android:exported="false" />
-        <activity
-            android:theme="@style/Theme.Material3.DayNight.NoActionBar"
             android:name="io.github.abdurazaaqmohammed.feature.system.LogcatActivity"
             android:label="@string/sidebar_logcat"
             android:taskAffinity="io.github.abdurazaaqmohammed.MPManager.logcat"
@@ -691,30 +673,6 @@
                 <property
                     android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                     android:value="User-started FTP file server" />
-            </service>
-            <service
-                android:name="io.github.abdurazaaqmohammed.mcp.McpServerService"
-                android:foregroundServiceType="specialUse"
-                android:exported="false">
-                <property
-                    android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                    android:value="MCP server" />
-            </service>
-            <service
-                android:name="io.github.abdurazaaqmohammed.feature.files.network.SftpServerService"
-                android:foregroundServiceType="specialUse"
-                android:exported="false">
-                <property
-                    android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                    android:value="User-started SFTP file server" />
-            </service>
-            <service
-                android:name="io.github.abdurazaaqmohammed.feature.httpserv.HttpFileServerService"
-                android:foregroundServiceType="specialUse"
-                android:exported="false">
-                <property
-                    android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                    android:value="User-started HTTP file server" />
             </service>
            <service
                android:name="io.github.codehasan.colorpicker.services.ColorPickerService"
