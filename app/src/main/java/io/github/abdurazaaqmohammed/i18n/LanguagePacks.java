@@ -416,54 +416,8 @@ public final class LanguagePacks {
 
     /** Download and install a pack. The callback runs on the main thread. */
     public static void downloadPack(Context context, String appTag, DownloadCallback callback) {
-        Context app = context.getApplicationContext();
-        String packName = packNameForTag(appTag);
-        if (packName == null) {
-            if (callback != null) AppExecutors.mainHandler().post(() -> callback.onResult(true));
-            return;
-        }
-        boolean start = false;
-        synchronized (DOWNLOAD_LOCK) {
-            List<DownloadCallback> waiting = IN_FLIGHT.get(packName);
-            if (waiting != null) {
-                if (callback != null) waiting.add(callback);
-                return;
-            }
-            waiting = new ArrayList<>();
-            if (callback != null) waiting.add(callback);
-            IN_FLIGHT.put(packName, waiting);
-            start = true;
-        }
-        if (!start) return;
-        AppExecutors.io().execute(() -> {
-            boolean success = false;
-            try {
-                Fetched fetched = fetchPack(packName, null);
-                installPack(app, packName, fetched.data);
-                rememberEtag(app, packName, fetched.etag);
-                setCustomPack(app, packName, false);
-                sync(app);
-                success = true;
-            } catch (Exception ignored) {
-            }
-            List<DownloadCallback> waiting;
-            synchronized (DOWNLOAD_LOCK) {
-                waiting = IN_FLIGHT.remove(packName);
-            }
-            final boolean ok = success;
-            Runnable notify = () -> {
-                if (waiting != null) {
-                    for (DownloadCallback cb : waiting) {
-                        try {
-                            cb.onResult(ok);
-                        } catch (RuntimeException ignored) {
-                        }
-                    }
-                }
-            };
-            if (Looper.myLooper() == Looper.getMainLooper()) notify.run();
-            else AppExecutors.mainHandler().post(notify);
-        });
+        // Offline edition: only bundled or manually imported language packs are used.
+        if (callback != null) callback.onResult(false);
     }
 
     private static Fetched fetchPack(String packName, String ifNoneMatch) throws IOException {
