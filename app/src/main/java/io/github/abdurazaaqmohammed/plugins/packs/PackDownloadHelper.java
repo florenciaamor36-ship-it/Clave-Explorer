@@ -62,57 +62,33 @@ public final class PackDownloadHelper {
     }
 
     public static void showDownloadSelector(Activity activity, Runnable onDone) {
-        if (!isAlive(activity)) return;
-        Context app = activity.getApplicationContext();
-        WeakReference<Activity> hostRef = new WeakReference<>(activity);
-        AppExecutors.io().execute(() -> {
-            List<PackDescriptor> missingTools = missingToolPacks(app);
-            boolean needMupdf = !MupdfPack.isInstalled(app);
-            boolean needAapt2 = !Aapt2BinaryManager.isDownloaded(app);
-            boolean needCodec = !io.github.abdurazaaqmohammed.ui.viewer.CodecPackManager.isInstalled(app);
-            List<String> missingLangs = missingLanguagePacks(app);
-            AppExecutors.mainHandler().post(() -> {
-                Activity host = hostRef.get();
-                if (!isAlive(host)) return;
-                if (missingTools.isEmpty() && !needMupdf && !needAapt2 && !needCodec && missingLangs.isEmpty()) {
-                    MpFeedback.show(host, host.getString(R.string.packs_nothing_missing), host.findViewById(R.id.bottomBar));
-                    if (onDone != null) onDone.run();
-                    return;
-                }
-                showSelectorDialog(host, missingTools, needMupdf, needAapt2, needCodec, missingLangs, onDone);
-            });
-        });
+        // Offline edition: network pack downloads are disabled.
+        if (onDone != null) onDone.run();
     }
 
     public static void downloadSingleToolPack(Activity activity, PackDescriptor pack, Runnable onDone) {
-        List<SelectionItem> items = new ArrayList<>();
-        String label = pack.title != null && !pack.title.isEmpty() ? pack.title : pack.id;
-        items.add(new SelectionItem(label, SelectionItem.Kind.TOOL_PACK, pack, null));
-        downloadSelected(activity, items, onDone);
+        // Offline edition: network pack downloads are disabled.
+        if (onDone != null) onDone.run();
     }
 
     public static void downloadSingleMupdf(Activity activity, Runnable onDone) {
-        List<SelectionItem> items = new ArrayList<>();
-        items.add(new SelectionItem(activity.getString(R.string.packs_item_mupdf), SelectionItem.Kind.MUPDF, null, null));
-        downloadSelected(activity, items, onDone);
+        // Offline edition: network pack downloads are disabled.
+        if (onDone != null) onDone.run();
     }
 
     public static void downloadSingleAapt2(Activity activity, Runnable onDone) {
-        List<SelectionItem> items = new ArrayList<>();
-        items.add(new SelectionItem(activity.getString(R.string.packs_item_aapt2), SelectionItem.Kind.AAPT2, null, null));
-        downloadSelected(activity, items, onDone);
+        // Offline edition: network pack downloads are disabled.
+        if (onDone != null) onDone.run();
     }
 
     public static void downloadSingleCodec(Activity activity, Runnable onDone) {
-        List<SelectionItem> items = new ArrayList<>();
-        items.add(new SelectionItem(activity.getString(R.string.packs_item_codec), SelectionItem.Kind.CODEC, null, null));
-        downloadSelected(activity, items, onDone);
+        // Offline edition: network pack downloads are disabled.
+        if (onDone != null) onDone.run();
     }
 
     public static void downloadSingleLanguage(Activity activity, String packName, Runnable onDone) {
-        List<SelectionItem> items = new ArrayList<>();
-        items.add(new SelectionItem(languageLabel(packName), SelectionItem.Kind.LANGUAGE, null, packName));
-        downloadSelected(activity, items, onDone);
+        // Offline edition: network pack downloads are disabled.
+        if (onDone != null) onDone.run();
     }
 
     private static boolean isAlive(Activity activity) {
