@@ -972,25 +972,11 @@ public class SettingsController {
 
     private void bindOtherPage(ViewFinder settingsDialog, AppSettingsPrefsPort settings) {
         attachOtherSections(settingsDialog, settings);
-        // check for updates: switch row
-        MpFields.SettingsRow updatesRow = mpRow(settingsDialog, R.id.checkUpdatesRow,
-                R.string.check_for_updates, R.drawable.baseline_refresh_24);
-        CompoundButton updateSwitch = mpSwitch(updatesRow, R.id.checkUpdatesToggle,
-                R.string.check_for_updates);
-        // check now: chevron row; the card keeps the stable id, the click,
-        // and the update-switch visibility contract.
-        MpFields.SettingsRow checkNowRow = mpRow(settingsDialog, R.id.checkUpdateNowRow,
-                R.string.check_update_now, R.drawable.cloud_download_24px);
-        checkNowRow.tailGroup.addView(mpChevron(checkNowRow.root));
+        View checkUpdates = settingsDialog.findViewById(R.id.checkUpdatesRow);
         View checkUpdateNow = settingsDialog.findViewById(R.id.checkUpdateNow);
-        boolean checkForUpdates = isCheckForUpdates();
-        updateSwitch.setChecked(checkForUpdates);
-        updateSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            setCheckForUpdates(isChecked);
-            checkUpdateNow.setVisibility(isChecked ? View.GONE : View.VISIBLE);
-        });
-        checkUpdateNow.setVisibility(checkForUpdates ? View.GONE : View.VISIBLE);
-        checkUpdateNow.setOnClickListener(v1 -> UpdateUtil.checkForUpdates(true, activity));
+        if (checkUpdates != null) checkUpdates.setVisibility(View.GONE);
+        if (checkUpdateNow != null) checkUpdateNow.setVisibility(View.GONE);
+        setCheckForUpdates(false);
 
         // The auto backup row stays unmigrated: an instrumented test asserts
         // its summary id, text, and color role directly.
@@ -1291,26 +1277,13 @@ public class SettingsController {
     }
 
     private void setupPacksSection(ViewFinder root) {
-        // The section header owns the collapse toggle now. The content ids
-        // stay stable inside the section content group.
+        // Offline edition: downloadable tool/reader/language packs are hidden.
         View content = root.findViewById(R.id.packsContent);
-        LinearLayout list = (LinearLayout) root.findViewById(R.id.packsListContainer);
-        View downloadAll = root.findViewById(R.id.btnDownloadAllMissingPacks);
-        if (content == null || list == null) return;
-
-        Runnable refresh = new Runnable() {
-            @Override
-            public void run() {
-                renderPacksList(list, downloadAll, this);
-            }
-        };
-
-        if (downloadAll != null) {
-            downloadAll.setOnClickListener(v -> {
-                io.github.abdurazaaqmohammed.plugins.packs.PackDownloadHelper.showDownloadSelector(activity, () -> refresh.run());
-            });
-        }
-        refresh.run();
+        View summary = root.findViewById(R.id.packsSummaryText);
+        View section = root.findViewById(R.id.sectionPacksCard);
+        if (content != null) content.setVisibility(View.GONE);
+        if (summary != null) summary.setVisibility(View.GONE);
+        if (section != null) section.setVisibility(View.GONE);
     }
 
     private void renderPacksList(LinearLayout container, View downloadAllButton, Runnable refresh) {
@@ -1915,7 +1888,7 @@ public class SettingsController {
             return;
         }
         if (packMissing) {
-            downloadLanguagePackAndApply(targetTag, packTag);
+            MpFeedback.show(activity, "Ese idioma no está instalado. La edición offline usa únicamente idiomas incluidos o importados.", null);
             return;
         }
         applyLanguageChoice(targetTag, false);
