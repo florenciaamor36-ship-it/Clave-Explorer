@@ -135,17 +135,16 @@ jobs:
           ./gradlew assembleFullRelease -Pmp.ccache=true -x lint
           ccache -s || true
 
-      - name: Verify offline manifest (no Internet permissions)
+      - name: Verify offline manifest (no network permissions)
         run: |
-          APKANALYZER=""
-          if command -v apkanalyzer >/dev/null 2>&1; then APKANALYZER="$(command -v apkanalyzer)"; fi
-          if [ -z "$APKANALYZER" ]; then
-            candidates=("${ANDROID_HOME:-/usr/local/lib/android/sdk}"/cmdline-tools/*/bin/apkanalyzer)
-            if [ -e "${candidates[0]}" ]; then APKANALYZER="$(printf '%s\n' "${candidates[@]}" | sort -V | tail -1)"; fi
-          fi
-          if [ -z "$APKANALYZER" ]; then echo "apkanalyzer missing" >&2; exit 1; fi
-          for apk in app/build/outputs/apk/full/release/*.apk; do
-            permissions=$("$APKANALYZER" manifest permissions "$apk")
+          candidates=("${ANDROID_HOME:-/usr/local/lib/android/sdk}"/build-tools/*/aapt)
+          AAPT="$(printf '%s\n' "${candidates[@]}" | sort -V | tail -1)"
+          if [ ! -x "$AAPT" ]; then echo "aapt missing" >&2; exit 1; fi
+          shopt -s nullglob
+          apks=(app/build/outputs/apk/full/release/*.apk)
+          if [ ${#apks[@]} -eq 0 ]; then echo "No APK was produced" >&2; exit 1; fi
+          for apk in "${apks[@]}"; do
+            permissions=$("$AAPT" dump permissions "$apk")
             if echo "$permissions" | grep -E 'android\.permission\.(INTERNET|ACCESS_NETWORK_STATE|ACCESS_WIFI_STATE|CHANGE_WIFI_MULTICAST_STATE|ACCESS_LOCAL_NETWORK)'; then
               echo "Network permission found in $apk" >&2; exit 1
             fi
