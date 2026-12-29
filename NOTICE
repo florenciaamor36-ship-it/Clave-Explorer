@@ -1,0 +1,11 @@
+Clave Explorer — attribution and redistribution notice
+
+This repository is a modified fork of MP Manager by Abdurazaaq Mohammed.
+Upstream source: https://github.com/AbdurazaaqMohammed/MP-Manager
+Upstream author, contributors, notices, and third-party licenses remain applicable.
+
+Clave Explorer name, La Clave Argentina branding, and original launcher artwork are local rebranding contributions. This is not an official product of the upstream author.
+
+The program is distributed under GNU GPL version 3. See LICENSE and retained upstream notices/source headers. If you distribute a modified binary, provide the Corresponding Source under GPL-3.0 and preserve required copyright, license, and attribution notices.
+
+Offline build status: selected network permissions and server/MCP entry points have been removed from the manifest in the branding branch. Remaining network code/dependencies are not yet fully audited; do not describe the app as security-verified or release-ready until that audit and build/tests are complete.
