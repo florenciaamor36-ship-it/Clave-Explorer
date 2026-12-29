@@ -4,6 +4,11 @@ name: Build Clave Explorer offline APK
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - zapia/clave-explorer-offline-branding
+    paths:
+      - .github/workflows/android.yml
 
 permissions:
   contents: write
