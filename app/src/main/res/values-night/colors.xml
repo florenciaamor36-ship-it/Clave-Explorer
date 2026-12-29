@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Lighter twins of the organizer accents: the day values are too dark to
-         read on a dark surface. The two blues keep a visible gap so move and
-         copy stay distinguishable. -->
-    <color name="org_accent_move">#81D4FA</color>
-    <color name="org_accent_copy">#64B5F6</color>
+    <!-- Clave Explorer champagne-gold contrasts for dark surfaces. -->
+    <color name="org_accent_move">#F1D79A</color>
+    <color name="org_accent_copy">#C69B4D</color>
 </resources>
