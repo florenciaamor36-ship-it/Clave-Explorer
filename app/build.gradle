@@ -110,7 +110,7 @@ android {
         targetCompatibility JavaVersion.VERSION_17
         coreLibraryDesugaringEnabled true
     }
-    namespace 'ar.laclaveargentina.claveexplorer'
+    namespace 'io.github.abdurazaaqmohammed.MPManager'
 
     buildFeatures {
         aidl true
