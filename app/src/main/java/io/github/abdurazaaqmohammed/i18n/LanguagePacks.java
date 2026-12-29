@@ -381,36 +381,9 @@ public final class LanguagePacks {
         return pack == null ? null : pack.array(key);
     }
 
-    /** Start a background pack download when the active locale needs one. */
+    /** Offline edition: use bundled or imported translations only; never fetch language packs. */
     public static void ensureInitialized(Context context) {
-        Context app = context.getApplicationContext();
-        sync(app);
-        String packName = activePackName;
-        if (packName == null) return;
-        // Never overwrite a user-imported pack with the published pack.
-        if (isCustomPack(app, packName)) return;
-        LanguagePack pack = activePack;
-        boolean installed = isInstalled(app, packName);
-        boolean stale = installed && (pack == null || pack.appVersionCode() < BuildConfig.VERSION_CODE);
-        if (!installed || stale) {
-            synchronized (LanguagePacks.class) {
-                long now = android.os.SystemClock.elapsedRealtime();
-                if (lastAutoAttemptMs != 0 && now - lastAutoAttemptMs < AUTO_RETRY_COOLDOWN_MS) return;
-                lastAutoAttemptMs = now;
-            }
-            String tag = activeTag;
-            downloadPack(app, tag, success -> {
-                if (success) {
-                    synchronized (LanguagePacks.class) {
-                        lastAutoAttemptMs = 0L;
-                    }
-                    sync(app);
-                    recreateForeground();
-                }
-            });
-        } else {
-            maybeRefreshPack(app, packName);
-        }
+        if (context != null) sync(context.getApplicationContext());
     }
 
     /**
@@ -419,54 +392,7 @@ public final class LanguagePacks {
      * check alone would keep the old strings forever.
      */
     private static void maybeRefreshPack(Context app, String packName) {
-        SharedPreferences prefs = prefs(app);
-        long now = System.currentTimeMillis();
-        if (!isRefreshDue(prefs.getLong(PREF_CHECKED_AT + packName, 0L), now)) return;
-        prefs.edit().putLong(PREF_CHECKED_AT + packName, now).apply();
-        String etag = prefs.getString(PREF_ETAG + packName, null);
-        AppExecutors.io().execute(() -> {
-            try {
-                synchronized (DOWNLOAD_LOCK) {
-                    if (IN_FLIGHT.containsKey(packName)) return;
-                }
-                Fetched fetched = fetchPack(packName, etag);
-                rememberEtag(app, packName, fetched.etag);
-                if (fetched.data == null) return;
-                if (isCustomPack(app, packName)) return;
-                File target = packFile(app, packName);
-                if (target.isFile() && target.length() == fetched.data.length
-                        && Arrays.equals(readBytes(target), fetched.data)) {
-                    return;
-                }
-                installPack(app, packName, fetched.data);
-                sync(app);
-                recreateForeground();
-            } catch (IOException | RuntimeException ignored) {
-            }
-        });
-    }
-
-    static boolean isRefreshDue(long checkedAtMs, long nowMs) {
-        return checkedAtMs <= 0L || nowMs - checkedAtMs >= PACK_REFRESH_INTERVAL_MS;
-    }
-
-    private static SharedPreferences prefs(Context context) {
-        return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-    }
-
-    private static void rememberEtag(Context context, String packName, String etag) {
-        if (etag == null) return;
-        prefs(context).edit().putString(PREF_ETAG + packName, etag).apply();
-    }
-
-    private static byte[] readBytes(File file) throws IOException {
-        try (InputStream input = new java.io.FileInputStream(file);
-             ByteArrayOutputStream output = new ByteArrayOutputStream()) {
-            byte[] buffer = new byte[8192];
-            int read;
-            while ((read = input.read(buffer)) != -1) output.write(buffer, 0, read);
-            return output.toByteArray();
-        }
+        // Online pack refresh intentionally disabled in the offline edition.
     }
 
     public static void registerActivity(Activity activity) {
