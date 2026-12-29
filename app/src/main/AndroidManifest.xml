@@ -45,29 +45,29 @@
     <!-- External plugin discovery (out-of-process plugins expose these actions). -->
     <queries>
         <intent>
-            <action android:name="io.github.abdurazaaqmohammed.MPManager.action.SIDEBAR_OPEN" />
+            <action android:name="ar.laclaveargentina.claveexplorer.action.SIDEBAR_OPEN" />
         </intent>
         <intent>
-            <action android:name="io.github.abdurazaaqmohammed.MPManager.action.SETTING_CONFIG" />
+            <action android:name="ar.laclaveargentina.claveexplorer.action.SETTING_CONFIG" />
         </intent>
         <intent>
-            <action android:name="io.github.abdurazaaqmohammed.MPManager.action.FILE_MENU" />
+            <action android:name="ar.laclaveargentina.claveexplorer.action.FILE_MENU" />
         </intent>
         <intent>
-            <action android:name="io.github.abdurazaaqmohammed.MPManager.action.EDITOR_ACTION" />
+            <action android:name="ar.laclaveargentina.claveexplorer.action.EDITOR_ACTION" />
         </intent>
         <intent>
-            <action android:name="io.github.abdurazaaqmohammed.MPManager.action.APK_ACTION" />
+            <action android:name="ar.laclaveargentina.claveexplorer.action.APK_ACTION" />
         </intent>
         <intent>
-            <action android:name="io.github.abdurazaaqmohammed.MPManager.action.HOOK" />
+            <action android:name="ar.laclaveargentina.claveexplorer.action.HOOK" />
         </intent>
         <intent>
-            <action android:name="io.github.abdurazaaqmohammed.MPManager.action.EVENT" />
+            <action android:name="ar.laclaveargentina.claveexplorer.action.EVENT" />
         </intent>
         <!-- Theme providers (fixed content://<authority>/theme row contract). -->
         <intent>
-            <action android:name="io.github.abdurazaaqmohammed.MPManager.action.THEME" />
+            <action android:name="ar.laclaveargentina.claveexplorer.action.THEME" />
             <category android:name="android.intent.category.DEFAULT" />
         </intent>
     </queries>
@@ -334,7 +334,7 @@
             android:name="io.github.abdurazaaqmohammed.feature.system.WifiManagerActivity"
             android:exported="true">
             <intent-filter>
-                <action android:name="io.github.abdurazaaqmohammed.MPManager.APPLY_DNS_PROFILE" />
+                <action android:name="ar.laclaveargentina.claveexplorer.APPLY_DNS_PROFILE" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
@@ -452,7 +452,7 @@
         </service>
         <service
             android:name="io.github.abdurazaaqmohammed.feature.system.CacheCleanerService"
-            android:label="MP Manager Cache Cleaner"
+            android:label="Clave Explorer Cache Cleaner"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
             android:exported="true">
             <intent-filter>
@@ -718,9 +718,9 @@
                  android:windowSoftInputMode="adjustResize|stateHidden"
                  android:theme="@style/Theme.Material3.DayNight.NoActionBar">
              </activity>
-              <!-- singleTask puts this entry in the MP Manager task.
+              <!-- singleTask puts this entry in the Clave Explorer task.
                    A third-party app can start this activity in the caller task.
-                   singleTask moves the start into the MP Manager task.
+                   singleTask moves the start into the Clave Explorer task.
                    Do not exclude the task from Recents. -->
               <activity
                   android:name="io.github.abdurazaaqmohammed.ui.viewer.SharedEntryActivity"
