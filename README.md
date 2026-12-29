@@ -10,7 +10,7 @@ Gestor Android de archivos offline de **La Clave Argentina**, construido como fo
 
 ## Estado actual
 
-**Fork de trabajo en rebranding/offline; aún no es un APK listo para instalar.** Esta primera pasada cambia nombre/identificador y quita del manifiesto permisos de red y superficies servidoras detectadas. Falta compilar, revisar módulos transitivos y confirmar que las herramientas locales sigan funcionando; no asumir todavía aislamiento de red completo hasta superar esa auditoría.
+**Edición de trabajo en recorte offline; todavía no es un APK listo para instalar.** Se quitaron permisos de red del manifiesto, se deshabilitaron entradas visibles de conexión/servidor/LAN/MCP/vista web y descargas de paquetes/idiomas, y se desactivó la comprobación online de actualizaciones. El modo de vista HTML local del sistema no se declara compatible hasta probarlo. Falta compilar y ejecutar tests; no llamar “offline verificado” ni distribuir hasta que Actions compruebe el manifiesto del APK y pasen las pruebas.
 
 ## Licencia y atribución
 
