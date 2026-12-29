@@ -75,29 +75,9 @@ public final class PackCatalog {
         return new ArrayList<>();
     }
 
-    /** Best-effort refresh on a worker thread; callback runs on that thread. */
+    /** Offline edition: remote catalog refresh is disabled. */
     public static void refreshAsync(Context context, RefreshCallback callback) {
-        AppExecutors.io().execute(() -> {
-            List<PackDescriptor> fresh = null;
-            try {
-                byte[] body = fetch(REMOTE_URL);
-                String sig = null;
-                if (body != null) {
-                    byte[] sigBytes = fetch(REMOTE_SIG_URL);
-                    if (sigBytes != null) sig = new String(sigBytes, "UTF-8").trim();
-                }
-                if (body != null && sig != null && !sig.isEmpty()
-                        && verifySignature(body, sig)) {
-                    String text = new String(body, "UTF-8");
-                    fresh = parse(text);
-                    if (!fresh.isEmpty()) {
-                        writeFile(cachedFile(context), text);
-                    }
-                }
-            } catch (Exception ignored) {
-            }
-            if (callback != null) callback.onDone(fresh);
-        });
+        if (callback != null) callback.onDone(load(context));
     }
 
     private static byte[] fetch(String url) {
