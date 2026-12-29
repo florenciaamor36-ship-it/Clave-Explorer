@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:installLocation="preferExternal"
-    package="io.github.abdurazaaqmohammed.MPManager">
+    package="ar.laclaveargentina.claveexplorer">
     <uses-sdk tools:overrideLibrary="com.rosan.dhizuku.api, io.github.rosemoe.sora.langs.java, androidx.window, androidx.window.core, rikka.shizuku.provider, rikka.shizuku.api, rikka.shizuku.shared, rikka.shizuku.aidl" />
 
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
@@ -84,7 +84,7 @@
            android:name="io.github.ratul.topactivity.App"
            android:icon="@mipmap/ic_launcher"
             android:supportsRtl="true"
-           android:label="MP Manager">
+           android:label="Clave Explorer">
         <activity
             android:theme="@style/Theme.MPManager.Splash"
             android:name="io.github.abdurazaaqmohammed.ui.main.MainActivity"
@@ -119,7 +119,7 @@
         <activity-alias
             android:name=".LauncherDefault"
             android:targetActivity="io.github.abdurazaaqmohammed.ui.main.MainActivity"
-            android:label="MP Manager"
+            android:label="Clave Explorer"
             android:icon="@mipmap/ic_launcher"
             android:enabled="true"
             android:exported="true">
@@ -131,7 +131,7 @@
         <activity-alias
             android:name=".LauncherCrimson"
             android:targetActivity="io.github.abdurazaaqmohammed.ui.main.MainActivity"
-            android:label="MP Manager"
+            android:label="Clave Explorer"
             android:icon="@mipmap/ic_launcher_crimson"
             android:enabled="false"
             android:exported="true">
@@ -143,7 +143,7 @@
         <activity-alias
             android:name=".LauncherEmerald"
             android:targetActivity="io.github.abdurazaaqmohammed.ui.main.MainActivity"
-            android:label="MP Manager"
+            android:label="Clave Explorer"
             android:icon="@mipmap/ic_launcher_emerald"
             android:enabled="false"
             android:exported="true">
@@ -155,7 +155,7 @@
         <activity-alias
             android:name=".LauncherAmber"
             android:targetActivity="io.github.abdurazaaqmohammed.ui.main.MainActivity"
-            android:label="MP Manager"
+            android:label="Clave Explorer"
             android:icon="@mipmap/ic_launcher_amber"
             android:enabled="false"
             android:exported="true">
@@ -167,7 +167,7 @@
         <activity-alias
             android:name=".LauncherViolet"
             android:targetActivity="io.github.abdurazaaqmohammed.ui.main.MainActivity"
-            android:label="MP Manager"
+            android:label="Clave Explorer"
             android:icon="@mipmap/ic_launcher_violet"
             android:enabled="false"
             android:exported="true">
@@ -179,7 +179,7 @@
         <activity-alias
             android:name=".LauncherMono"
             android:targetActivity="io.github.abdurazaaqmohammed.ui.main.MainActivity"
-            android:label="MP Manager"
+            android:label="Clave Explorer"
             android:icon="@mipmap/ic_launcher_mono"
             android:enabled="false"
             android:exported="true">
@@ -353,7 +353,7 @@
             android:theme="@style/Theme.Material3.DayNight.NoActionBar"
             android:name="io.github.abdurazaaqmohammed.feature.system.LogcatActivity"
             android:label="@string/sidebar_logcat"
-            android:taskAffinity="io.github.abdurazaaqmohammed.MPManager.logcat"
+            android:taskAffinity="ar.laclaveargentina.claveexplorer.logcat"
             android:exported="false">
         </activity>
         <activity
