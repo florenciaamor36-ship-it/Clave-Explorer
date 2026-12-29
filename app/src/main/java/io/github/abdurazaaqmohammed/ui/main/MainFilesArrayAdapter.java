@@ -108,7 +108,6 @@ import io.github.abdurazaaqmohammed.feature.files.FileEncryptionDialog;
 import io.github.abdurazaaqmohammed.feature.files.FileEncryptionTool;
 import io.github.abdurazaaqmohammed.feature.files.FileToolsActions;
 import io.github.abdurazaaqmohammed.feature.files.FileToolsDialog;
-import io.github.abdurazaaqmohammed.ui.network.lan.QuickTransferDialog;
 import io.github.abdurazaaqmohammed.ui.common.components.MpFeedback;
 
 public class MainFilesArrayAdapter extends RecyclerView.Adapter<MainFilesArrayAdapter.ViewHolder> {
@@ -1432,22 +1431,8 @@ final View.OnClickListener originalClickListener;
             externalFileUris = null;
         }
 
+        // Offline edition: web-project preview/studio actions are intentionally hidden.
         ProjectStructureReport webPreviewReport = null;
-        if (!multi && !isInZip && file != null && file.canRead() && WebProjectDetector.isQuickCandidate(file)) {
-            webPreviewReport = WebProjectDetector.detectSync(file);
-            if (webPreviewReport != null && webPreviewReport.isPreviewable()) {
-                visibleMenu.add(new FileMenuOrder.MenuItem(FileMenuOrder.WEB_PREVIEW_OPEN,
-                        FileMenuOrder.labelFor(context, FileMenuOrder.WEB_PREVIEW_OPEN, direction)));
-                visibleMenu.add(new FileMenuOrder.MenuItem(FileMenuOrder.WEB_PREVIEW_PROJECT,
-                        FileMenuOrder.labelFor(context, FileMenuOrder.WEB_PREVIEW_PROJECT, direction)));
-                visibleMenu.add(new FileMenuOrder.MenuItem(FileMenuOrder.WEB_PREVIEW_ADD_LIBRARY,
-                        FileMenuOrder.labelFor(context, FileMenuOrder.WEB_PREVIEW_ADD_LIBRARY, direction)));
-                visibleMenu.add(new FileMenuOrder.MenuItem(FileMenuOrder.WEB_PREVIEW_INSPECT,
-                        FileMenuOrder.labelFor(context, FileMenuOrder.WEB_PREVIEW_INSPECT, direction)));
-                visibleMenu.add(new FileMenuOrder.MenuItem(FileMenuOrder.WEB_PREVIEW_REFRESH,
-                        FileMenuOrder.labelFor(context, FileMenuOrder.WEB_PREVIEW_REFRESH, direction)));
-            }
-        }
 
         String decompiledApkBuildType = null;
         if (!multi && !isInZip && file != null && !(file instanceof SafFile) && file.isDirectory() && file.canRead()) {
@@ -2405,8 +2390,6 @@ final View.OnClickListener originalClickListener;
                         if (!selection.isEmpty()) {
                             context.startSamePanePaste(FileMenuOrder.MOVE.equals(longPressId), selection, pane1);
                         }
-                    } else if (FileMenuOrder.SHARE.equals(longPressId)) {
-                        QuickTransferDialog.show(context, s.pluginFiles);
                     }
                 };
                 FileMenuDialog.show(context, fileName, s.visibleMenu, isInZip, s.disabledIds,
