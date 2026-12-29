@@ -2223,9 +2223,8 @@ public class FileOpener {
             handleBackupClick(file, fileName);
             return;
         }
-        WebPreviewActionHandler.handleFileOpen(context, file, fileName, () ->
-                openWithSavedDefaults(file, fileName, null, null,
-                        () -> dispatchFileClick(file, fileName)));
+        openWithSavedDefaults(file, fileName, null, null,
+                () -> dispatchFileClick(file, fileName));
     }
 
     private void handleBackupClick(File file, String fileName) {
