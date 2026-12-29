@@ -131,11 +131,11 @@ public final class PackPrompts {
 
     /** Download + install without a prompt view (e.g. from the ToolsHub store). */
     public static void downloadPack(Activity activity, PackDescriptor pack, Runnable onInstalled) {
-        startDownload(activity, pack, onInstalled, null);
+        // Offline edition: downloads are disabled.
     }
 
     public static void downloadPack(Activity activity, PackDescriptor pack, Runnable onInstalled, View action) {
-        startDownload(activity, pack, onInstalled, action);
+        // Offline edition: downloads are disabled.
     }
 
     private static void startDownload(Activity activity, PackDescriptor pack, Runnable onInstalled, View action) {
